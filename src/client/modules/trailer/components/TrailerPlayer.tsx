@@ -1,6 +1,6 @@
 "use client"
 
-import { AspectRatio, Box, Button, Loader } from "@mantine/core"
+import { Box, Button, Loader } from "@mantine/core"
 import { Play, Square } from "lucide-react"
 import { useRef } from "react"
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "../constants/trailer.constants"
@@ -29,7 +29,6 @@ export default function TrailerPlayer({ title, trailer }: TrailerPlayerProps) {
       w="100%"
       bg="#09090b"
       style={{
-        aspectRatio: "16 / 9",
         border: "1px solid var(--border-subtle)",
         borderRadius: 4,
         overflow: "hidden",
@@ -42,7 +41,7 @@ export default function TrailerPlayer({ title, trailer }: TrailerPlayerProps) {
         onClick={handleCanvasClick}
         style={{
           width: "100%",
-          height: "100%",
+          height: "auto",
           display: "block",
           cursor: status === "loading" ? "wait" : "pointer",
         }}
