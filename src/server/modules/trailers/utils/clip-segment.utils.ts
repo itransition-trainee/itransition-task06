@@ -20,8 +20,7 @@ export function buildColorGrade(rng: RngFn): ColorGradeDto {
     saturate: roundTo(randomFloat(rng, ...COLOR_GRADE_RANGES.saturate)),
     hueRotate: Math.round(randomFloat(rng, ...COLOR_GRADE_RANGES.hueRotate)),
     sepia: roundTo(randomFloat(rng, ...COLOR_GRADE_RANGES.sepia)),
-    vignette: roundTo(randomFloat(rng, ...COLOR_GRADE_RANGES.vignette)),
-    letterbox: roundTo(randomFloat(rng, ...COLOR_GRADE_RANGES.letterbox), 3),
+    vignette: roundTo(randomFloat(rng, ...COLOR_GRADE_RANGES.vignette))
   }
 }
 

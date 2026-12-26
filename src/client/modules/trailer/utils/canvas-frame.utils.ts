@@ -37,20 +37,23 @@ export function drawCoverSource(
   options: FrameTransformOptions,
 ): void {
   const { width: srcW, height: srcH } = getSourceSize(source)
-  if (srcW <= 0 || srcH <= 0) {
-    return
-  }
+  if (srcW <= 0 || srcH <= 0) return
 
-  const baseScale = Math.max(width / srcW, height / srcH)
-  const drawW = srcW * baseScale * options.zoom
-  const drawH = srcH * baseScale * options.zoom
-  const offsetX = (width - drawW) / 2 + options.panX * width
-  const offsetY = (height - drawH) / 2 + options.panY * height
+  const destRatio = width / height
+  const srcRatio = srcW / srcH
+  const baseW = srcRatio > destRatio ? srcH * destRatio : srcW
+  const baseH = srcRatio > destRatio ? srcH : srcW / destRatio
+
+  const zoom = Math.max(1, options.zoom)
+  const cropW = baseW / zoom
+  const cropH = baseH / zoom
+  const sx = clamp((srcW - cropW) / 2 - options.panX * cropW, 0, srcW - cropW)
+  const sy = clamp((srcH - cropH) / 2 - options.panY * cropH, 0, srcH - cropH)
 
   ctx.save()
   ctx.globalAlpha = options.alpha ?? 1
   ctx.filter = buildCssFilter(options.colorGrade)
-  ctx.drawImage(source, offsetX, offsetY, drawW, drawH)
+  ctx.drawImage(source, sx, sy, cropW, cropH, 0, 0, width, height)
   ctx.restore()
 }
 
@@ -75,15 +78,6 @@ export function drawCinematicOverlay(
     ctx.save()
     ctx.fillStyle = gradient
     ctx.fillRect(0, 0, width, height)
-    ctx.restore()
-  }
-
-  const barHeight = Math.round(height * clamp(grade.letterbox, 0, 0.16))
-  if (barHeight > 0) {
-    ctx.save()
-    ctx.fillStyle = "#09090b"
-    ctx.fillRect(0, 0, width, barHeight)
-    ctx.fillRect(0, height - barHeight, width, barHeight)
     ctx.restore()
   }
 }

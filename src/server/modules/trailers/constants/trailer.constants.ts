@@ -40,8 +40,7 @@ export const COLOR_GRADE_RANGES = {
   saturate: [0.7, 1.35] as const,
   hueRotate: [-18, 18] as const,
   sepia: [0, 0.2] as const,
-  vignette: [0.28, 0.62] as const,
-  letterbox: [0.08, 0.11] as const,
+  vignette: [0.28, 0.62] as const
 }
 
 export const ACCENT_COLORS: readonly string[] = [

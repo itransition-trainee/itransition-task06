@@ -19,7 +19,6 @@ export interface ColorGradeDto {
   hueRotate: number
   sepia: number
   vignette: number
-  letterbox: number
 }
 
 export interface TrailerClipSegmentDto {
